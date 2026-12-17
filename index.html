@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page cửa hàng</title>
+<meta name="claude:search" content="Trang giới thiệu cửa hàng một trang, gồm dải ảnh sản phẩm kèm giá, chú thích giá và yêu cầu đi kèm, khu video riêng và mục Hỏi đáp. Khách mở bằng mã QR và chỉ xem; chủ mở chế độ chỉnh sửa để thêm, sửa, xoá nội dung, đổi màu và tạo mã QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+/* =====================================================================
+   BẢNG MÀU — ĐỔI MÀU TOÀN TRANG Ở ĐÂY
+   ---------------------------------------------------------------------
+   Mỗi biến có 2 giá trị: light-dark(MÀU_BAN_NGÀY, MÀU_BAN_ĐÊM).
+   Muốn chỉ dùng 1 màu, viết thẳng mã màu, ví dụ:  --mau-chinh: #0077cc;
+   Mã màu lấy ở: https://htmlcolorcodes.com  (dạng #RRGGBB)
+
+   Cách nhanh hơn: vào chế độ chủ → nút "Màu sắc" để chọn màu bằng bảng
+   chọn; màu đó được lưu vào file và ĐÈ lên 3 biến --mau-chinh,
+   --mau-phu, --mau-nhan bên dưới.
+   ===================================================================== */
+:root{
+  color-scheme: light dark;
+
+  /* 1. MÀU CHÍNH: dải tiêu đề đầu trang, giá tiền, nút bấm */
+  --mau-chinh: light-dark(#b0124f, #ff5c93);
+
+  /* 2. MÀU PHỤ: nền khung chú thích giá, nền mục Hỏi đáp */
+  --mau-phu: light-dark(#ffe1ec, #3a1426);
+
+  /* 3. MÀU NHẤN: nhãn "Yêu cầu", viền nút đang chọn, điểm nhấn nhỏ */
+  --mau-nhan: light-dark(#ffb000, #ffc53d);
+
+  /* 4. MÀU NỀN TRANG và MÀU CHỮ chính */
+  --nen:  light-dark(#ffffff, #160d12);
+  --chu:  light-dark(#1d1a1f, #f6eef2);
+  --chu-mo: light-dark(#5d5560, #b9adb4);   /* chữ phụ, mờ hơn */
+
+  /* 5. NỀN KHU VIDEO (dải tối riêng) và chữ trên nền đó */
+  --nen-video: light-dark(#1d1a1f, #0a0608);
+  --chu-video: #ffffff;
+
+  /* 6. Thẻ sản phẩm: nền thẻ và đường viền */
+  --nen-the: light-dark(#ffffff, #23161d);
+  --vien:    light-dark(#ecdde4, #3d2a33);
+
+  /* Chữ trên nền màu chính (nút, đầu trang) — thường để trắng */
+  --chu-tren-chinh: #ffffff;
+
+  /* Bo góc thẻ và nút */
+  --bo-goc: 14px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+/* ===================== HẾT PHẦN MÀU ===================== */
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(28px,5vw,42px);font-weight:800}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:2px solid transparent;padding:8px 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--mau-nhan);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.nut{background:var(--mau-chinh);color:var(--chu-tren-chinh)}
+.nut-vien{background:transparent;color:inherit;border-color:currentColor}
+.an{display:none!important}
+
+/* ---------- Thanh điều hướng ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--nen);border-bottom:1px solid var(--vien)}
+nav .wrap{display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:wrap}
+nav strong{font-weight:800;margin-right:auto;font-size:18px}
+nav button{background:none;color:var(--chu);padding:8px 12px}
+nav button:hover{color:var(--mau-chinh)}
+@media (max-width:480px){nav strong{display:none}nav .wrap{justify-content:space-around}}
+
+/* ---------- Đầu trang (hero) ---------- */
+.hero{background:var(--mau-chinh);color:var(--chu-tren-chinh)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(28px,6vw,64px)}
+.hero h1{font-size:clamp(36px,6.5vw,56px);font-weight:800}
+.hero p{font-size:18px;max-width:34em;opacity:.95}
+.hero .lienhe{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero .lienhe .nut{background:var(--chu-tren-chinh);color:var(--mau-chinh)}
+.hero .anh{aspect-ratio:4/3;border-radius:var(--bo-goc);overflow:hidden;background:rgba(255,255,255,.15)}
+.hero .anh img,.hero .anh .giu{width:100%;height:100%;object-fit:cover}
+@media (max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .anh{order:-1}}
+
+/* ---------- Ảnh giữ chỗ khi chưa có ảnh ---------- */
+.giu{display:grid;place-items:center;font-size:64px;font-weight:800;color:var(--chu-tren-chinh);
+  background:linear-gradient(135deg,var(--mau-chinh),var(--mau-nhan))}
+
+/* ---------- Dải sản phẩm (lane trượt ngang) ---------- */
+section{padding-block:clamp(40px,7vw,80px)}
+.dau-muc{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.dau-muc p{margin:6px 0 0;color:var(--chu-mo)}
+.dieu-khien{display:flex;gap:8px}
+.dieu-khien button{width:48px;padding:0;background:var(--mau-phu);color:var(--chu);font-size:20px}
+.lane{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.the{flex:0 0 min(320px,82vw);scroll-snap-align:start;background:var(--nen-the);border:1px solid var(--vien);border-radius:var(--bo-goc);overflow:hidden;display:flex;flex-direction:column}
+.the .anh{aspect-ratio:1/1;background:var(--mau-phu)}
+.the .anh img,.the .anh .giu{width:100%;height:100%;object-fit:cover}
+.the .noi{padding:16px;display:grid;gap:10px;flex:1;align-content:start}
+.the h3{font-size:19px;font-weight:600}
+.gia{font-size:28px;font-weight:800;color:var(--mau-chinh);line-height:1}
+.chu-thich{background:var(--mau-phu);border-radius:10px;padding:10px 12px;font-size:15px}
+.chu-thich b,.yeu-cau b{display:block;font-size:13px;margin-bottom:2px}
+.yeu-cau{border-left:4px solid var(--mau-nhan);padding:4px 0 4px 12px;font-size:15px}
+.trong{color:var(--chu-mo);padding:24px;border:2px dashed var(--vien);border-radius:var(--bo-goc);text-align:center}
+
+/* ---------- Khu video (dải tối tách riêng) ---------- */
+#video{background:var(--nen-video);color:var(--chu-video)}
+#video .dau-muc p{color:inherit;opacity:.75}
+.luoi-video{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.vid{display:grid;gap:8px}
+.vid .khung{aspect-ratio:16/9;border-radius:var(--bo-goc);overflow:hidden;background:#000;display:grid;place-items:center}
+.vid iframe,.vid video{width:100%;height:100%;border:0}
+.vid .khung a{color:#fff}
+.vid h3{font-size:18px;font-weight:600}
+
+/* ---------- Hỏi đáp ---------- */
+.qa{display:grid;gap:10px;max-width:820px}
+details{background:var(--mau-phu);border-radius:var(--bo-goc);padding:4px 18px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 14px;white-space:pre-line}
+
+footer{border-top:1px solid var(--vien);padding-block:28px;color:var(--chu-mo);font-size:15px}
+footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.mau-nho{font-size:13px;color:var(--chu-mo);margin-top:8px}
+
+/* ---------- Chỉ hiện ở CHẾ ĐỘ CHỦ ---------- */
+.chu-only{display:none!important}
+body.chu .chu-only{display:flex!important}
+body.chu .the .sua,body.chu .vid .sua,body.chu details .sua{display:flex!important}
+.thanh-chu{position:sticky;top:0;z-index:30;background:var(--mau-nhan);color:#1d1a1f;padding:8px 0}
+.thanh-chu .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.thanh-chu b{margin-right:auto}
+.thanh-chu button{background:#1d1a1f;color:#fff;padding:6px 14px;min-height:40px}
+.thanh-chu .canh-bao{font-size:14px;width:100%}
+body.chu nav{top:auto;position:static}
+.sua{display:none!important;gap:6px;flex-wrap:wrap}
+.sua button{min-height:40px;padding:4px 12px;font-size:14px;background:var(--mau-phu);color:var(--chu)}
+#video .sua button{background:#ffffff22;color:#fff}
+.sua .xoa.chac{background:#c62828;color:#fff}
+
+/* ---------- Hộp thoại sửa ---------- */
+.hop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.hop>form,.hop>div{background:var(--nen);color:var(--chu);border-radius:var(--bo-goc);padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:12px}
+.hop label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.hop input,.hop textarea{font-size:16px;padding:10px 12px;border:1px solid var(--vien);border-radius:10px;background:var(--nen-the);color:var(--chu);font-weight:400}
+.hop textarea{min-height:80px;resize:vertical}
+.hop input[type=color]{height:48px;padding:4px}
+.hop .goi-y{font-size:13px;color:var(--chu-mo);font-weight:400}
+.hop .hang{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hop .xem-anh{max-height:160px;border-radius:10px;object-fit:cover}
+#qr-hinh{display:grid;place-items:center;background:#fff;padding:16px;border-radius:10px}
+#qr-hinh img,#qr-hinh canvas{width:min(260px,70vw)!important;height:auto!important}
+</style>
+</head>
+<body>
+
+<!-- Thanh công cụ của CHỦ (khách không thấy) -->
+<div class="thanh-chu chu-only">
+  <div class="wrap">
+    <b>Chế độ chủ — đang chỉnh sửa</b>
+    <button id="b-trang">Thông tin trang</button>
+    <button id="b-them-sp">+ Sản phẩm</button>
+    <button id="b-them-vid">+ Video</button>
+    <button id="b-them-qa">+ Hỏi đáp</button>
+    <button id="b-mau">Màu sắc</button>
+    <button id="b-qr">Mã QR</button>
+    <button id="b-luu">Lưu file trang</button>
+    <button id="b-thoat">Xem như khách</button>
+    <span class="canh-bao" id="trang-thai">Thay đổi được giữ tạm trên trình duyệt này. Bấm "Lưu file trang" rồi tải file lên host để khách thấy.</span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <strong id="ten-nav"></strong>
+    <button data-den="san-pham">Sản phẩm</button>
+    <button data-den="video">Video</button>
+    <button data-den="hoi-dap">Hỏi đáp</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 id="ten"></h1>
+      <p id="mo-ta"></p>
+      <div class="lienhe" id="lien-he"></div>
+    </div>
+    <div class="anh" id="anh-bia"></div>
+  </div>
+</header>
+
+<section id="san-pham">
+  <div class="wrap">
+    <div class="dau-muc">
+      <div><h2>Sản phẩm và bảng giá</h2><p>Vuốt ngang để xem thêm</p></div>
+      <div class="dieu-khien">
+        <button id="truoc" aria-label="Sản phẩm trước">‹</button>
+        <button id="sau" aria-label="Sản phẩm sau">›</button>
+      </div>
+    </div>
+    <div class="lane" id="lane" tabindex="0" aria-label="Danh sách sản phẩm"></div>
+    <p class="mau-nho" id="ghi-mau">Nội dung đang là mẫu, chủ trang thay bằng sản phẩm thật.</p>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="dau-muc"><div><h2>Video</h2><p>Xem sản phẩm thực tế</p></div></div>
+    <div class="luoi-video" id="ds-video"></div>
+  </div>
+</section>
+
+<section id="hoi-dap">
+  <div class="wrap">
+    <div class="dau-muc"><div><h2>Hỏi đáp</h2><p>Những câu khách hay hỏi</p></div></div>
+    <div class="qa" id="ds-qa"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span id="chan-trang"></span><span id="nam"></span></div></footer>
+
+<div class="hop an" id="hop"></div>
+
+<!--
+  =====================================================================
+  DỮ LIỆU TRANG (JSON). Chế độ chủ tự ghi lại khối này khi bấm "Lưu file trang".
+  Có thể sửa tay: giữ đúng dấu ngoặc kép và dấu phẩy.
+  "mau": để {} thì dùng màu trong CSS ở trên; có giá trị thì đè lên.
+  =====================================================================
+-->
+<script id="du-lieu" type="application/json">{"trang":{"ten":"Tiệm Bánh Nhà Mây","moTa":"Bánh kem và bánh ngọt làm tay mỗi ngày. Đặt trước, giao trong nội thành.","dienThoai":"0900 000 000","zalo":"","facebook":"","anhBia":"","chanTrang":"Tiệm Bánh Nhà Mây · Mở cửa 8:00 – 20:00","laMau":true},"mau":{},"sanPham":[{"ten":"Bánh kem dâu tây","gia":"350.000đ","chuThich":"Giá cho bánh 16cm. Size 20cm cộng thêm 80.000đ.","yeuCau":"Đặt trước 2 ngày, cọc 50%.","anh":""},{"ten":"Bánh bông lan trứng muối","gia":"180.000đ","chuThich":"Hộp 6 cái, giá đã gồm hộp quà.","yeuCau":"Đặt trước 1 ngày.","anh":""},{"ten":"Bánh tart trái cây","gia":"45.000đ / cái","chuThich":"Từ 10 cái giảm còn 40.000đ / cái.","yeuCau":"Đơn tối thiểu 4 cái.","anh":""},{"ten":"Set bánh tiệc 30 người","gia":"1.200.000đ","chuThich":"Gồm 1 bánh kem 24cm và 30 bánh nhỏ.","yeuCau":"Đặt trước 3 ngày, cọc 30%. Báo trước màu chủ đề.","anh":""}],"video":[{"tieuDe":"Một ngày làm bánh ở tiệm","url":""},{"tieuDe":"Cách bảo quản bánh kem tại nhà","url":""}],"hoiDap":[{"hoi":"Tôi đặt bánh bằng cách nào?","dap":"Gọi hoặc nhắn số điện thoại ở đầu trang, gửi tên bánh, ngày nhận và địa chỉ."},{"hoi":"Có giao hàng không?","dap":"Có. Nội thành giao trong ngày, phí theo khoảng cách."},{"hoi":"Thanh toán thế nào?","dap":"Chuyển khoản tiền cọc khi đặt, phần còn lại trả khi nhận bánh."}]}</script>
+
+<!-- Mã điều khiển trang. Thư viện mã QR chỉ tải khi chủ bấm "Mã QR". -->
+<script>
+{
+/* Chụp lại mã nguồn gốc TRƯỚC khi vẽ nội dung, để "Lưu file trang" ghi ra đúng file này */
+const GOC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const KHOA = 'landing-ban-nhap';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linkAnToan = u => /^https:\/\//i.test(u) || /^[\w.\-\/]+$/.test(u); // https hoặc file cùng thư mục
+
+let D = JSON.parse($('du-lieu').textContent);
+let laChu = false;
+
+/* ---------- Vẽ trang ---------- */
+const anhHtml = (src, ten) => src && (src.startsWith('data:image/') || linkAnToan(src))
+  ? `<img src="${esc(src)}" alt="${esc(ten)}" loading="lazy">`
+  : `<div class="giu" aria-hidden="true">${esc((ten || '?').trim()[0] || '?')}</div>`;
+
+function veMau(){
+  const r = document.documentElement.style;
+  for (const [k, bien] of [['chinh','--mau-chinh'],['phu','--mau-phu'],['nhan','--mau-nhan']])
+    D.mau?.[k] ? r.setProperty(bien, D.mau[k]) : r.removeProperty(bien);
+}
+
+function veDau(){
+  const t = D.trang;
+  document.title = t.ten || 'Landing page';
+  $('ten').textContent = t.ten; $('ten-nav').textContent = t.ten;
+  $('mo-ta').textContent = t.moTa;
+  $('chan-trang').textContent = t.chanTrang;
+  $('nam').textContent = '© ' + new Date().getFullYear();
+  $('ghi-mau').classList.toggle('an', !t.laMau);
+  const lh = [];
+  if (t.dienThoai) lh.push(`<a class="nut" href="tel:${esc(t.dienThoai.replace(/[^\d+]/g,''))}" style="text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font-weight:600">Gọi ${esc(t.dienThoai)}</a>`);
+  if (t.zalo && linkAnToan(t.zalo)) lh.push(`<a class="nut-vien" href="${esc(t.zalo)}" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid;font-weight:600">Zalo</a>`);
+  if (t.facebook && linkAnToan(t.facebook)) lh.push(`<a class="nut-vien" href="${esc(t.facebook)}" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid;font-weight:600">Facebook</a>`);
+  $('lien-he').innerHTML = lh.join('');
+  $('anh-bia').innerHTML = anhHtml(t.anhBia || D.sanPham[0]?.anh, t.ten);
+}
+
+const nutSua = (loai, i, n) => `<div class="sua">
+  <button data-hd="sua" data-loai="${loai}" data-i="${i}">Sửa</button>
+  ${i > 0 ? `<button data-hd="len" data-loai="${loai}" data-i="${i}" aria-label="Đưa lên trước">◀</button>` : ''}
+  ${i < n - 1 ? `<button data-hd="xuong" data-loai="${loai}" data-i="${i}" aria-label="Đưa ra sau">▶</button>` : ''}
+  <button class="xoa" data-hd="xoa" data-loai="${loai}" data-i="${i}">Xoá</button></div>`;
+
+function veSanPham(){
+  const ds = D.sanPham;
+  $('lane').innerHTML = ds.length ? ds.map((p, i) => `<article class="the">
+    <div class="anh">${anhHtml(p.anh, p.ten)}</div>
+    <div class="noi">
+      <h3>${esc(p.ten)}</h3>
+      <div class="gia">${esc(p.gia)}</div>
+      ${p.chuThich ? `<div class="chu-thich"><b>Chú thích giá</b>${esc(p.chuThich)}</div>` : ''}
+      ${p.yeuCau ? `<div class="yeu-cau"><b>Yêu cầu đi kèm</b>${esc(p.yeuCau)}</div>` : ''}
+      ${nutSua('sanPham', i, ds.length)}
+    </div></article>`).join('') : '<div class="trong" style="flex:1">Chưa có sản phẩm.</div>';
+}
+
+function nhungVideo(url, td){
+  if (!url) return `<span style="opacity:.7;padding:16px;text-align:center">Chưa gắn video</span>`;
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${esc(td)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  if (/\.(mp4|webm)(\?|$)/i.test(url) && linkAnToan(url)) return `<video src="${esc(url)}" controls preload="metadata" playsinline></video>`;
+  if (linkAnToan(url)) return `<a href="${esc(url)}" target="_blank" rel="noopener">Mở video ↗</a>`;
+  return '';
+}
+
+function veVideo(){
+  const ds = D.video;
+  $('ds-video').innerHTML = ds.length ? ds.map((v, i) => `<div class="vid">
+    <div class="khung">${nhungVideo(v.url, v.tieuDe)}</div>
+    <h3>${esc(v.tieuDe)}</h3>${v.url && /^https:/i.test(v.url) ? `<a href="${esc(v.url)}" target="_blank" rel="noopener" style="color:inherit;opacity:.8;font-size:15px">Mở video ở tab mới ↗</a>` : ''}${nutSua('video', i, ds.length)}</div>`).join('')
+    : '<div class="trong">Chưa có video.</div>';
+}
+
+function veQA(){
+  const ds = D.hoiDap;
+  $('ds-qa').innerHTML = ds.length ? ds.map((q, i) => `<details>
+    <summary>${esc(q.hoi)}</summary><p>${esc(q.dap)}</p>${nutSua('hoiDap', i, ds.length)}<div style="height:12px"></div></details>`).join('')
+    : '<div class="trong">Chưa có câu hỏi.</div>';
+}
+
+function ve(){ veMau(); veDau(); veSanPham(); veVideo(); veQA(); }
+
+/* ---------- Chế độ chủ / khách ---------- */
+function batChu(bat){
+  laChu = bat;
+  document.body.classList.toggle('chu', bat);
+  if (bat) { try { const s = localStorage.getItem(KHOA); if (s) { D = JSON.parse(s); $('trang-thai').textContent = 'Đã mở bản nháp chưa lưu file. Bấm "Lưu file trang" khi xong.'; } } catch {} }
+  else { D = JSON.parse($('du-lieu').textContent); if (location.hash === '#chu') history.replaceState(null, '', location.pathname + location.search); }
+  ve();
+}
+function luuNhap(){
+  D.trang.laMau = false;
+  try { localStorage.setItem(KHOA, JSON.stringify(D)); } catch {}
+  $('trang-thai').textContent = 'Có thay đổi chưa lưu file. Bấm "Lưu file trang" khi xong.';
+  ve();
+}
+
+/* ---------- Hộp thoại ---------- */
+const hop = $('hop');
+const dong = () => { hop.classList.add('an'); hop.innerHTML = ''; };
+hop.addEventListener('click', e => { if (e.target === hop) dong(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !hop.classList.contains('an')) dong(); });
+
+const MAU_FORM = {
+  sanPham: { td: 'Sản phẩm', truong: [['anh','Ảnh sản phẩm','anh'],['ten','Tên sản phẩm'],['gia','Giá','text','Ví dụ: 350.000đ hoặc 45.000đ / cái'],['chuThich','Chú thích giá','area','Giá cho size nào, phụ thu, ưu đãi…'],['yeuCau','Yêu cầu đi kèm','area','Đặt trước bao lâu, cọc, số lượng tối thiểu…']], moi: {ten:'Sản phẩm mới',gia:'',chuThich:'',yeuCau:'',anh:''} },
+  video:   { td: 'Video', truong: [['tieuDe','Tiêu đề'],['url','Link video','text','Dán link YouTube, hoặc tên file .mp4 đặt cùng thư mục (ví dụ: video1.mp4)']], moi: {tieuDe:'Video mới',url:''} },
+  hoiDap:  { td: 'Hỏi đáp', truong: [['hoi','Câu hỏi'],['dap','Trả lời','area']], moi: {hoi:'Câu hỏi mới',dap:''} },
+  trang:   { td: 'Thông tin trang', truong: [['ten','Tên cửa hàng'],['moTa','Giới thiệu ngắn','area'],['anhBia','Ảnh bìa đầu trang','anh'],['dienThoai','Số điện thoại'],['zalo','Link Zalo','text','Ví dụ: https://zalo.me/0900000000'],['facebook','Link Facebook','text','https://…'],['chanTrang','Dòng chân trang']] }
+};
+
+/* Thu nhỏ ảnh về tối đa 1200px để file trang không quá nặng */
+function nenAnh(file){
+  return new Promise((ok, loi) => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .82)); };
+      im.onerror = loi; im.src = r.result; };
+    r.onerror = loi; r.readAsDataURL(file);
+  });
+}
+
+function moForm(loai, i){
+  const cf = MAU_FORM[loai];
+  const obj = loai === 'trang' ? D.trang : (i == null ? { ...cf.moi } : D[loai][i]);
+  const tam = { ...obj };
+  hop.innerHTML = `<form id="f-sua"><h3>${i == null && loai !== 'trang' ? 'Thêm' : 'Sửa'}: ${cf.td}</h3>
+    ${cf.truong.map(([k, nhan, kieu, goiY]) => kieu === 'anh'
+      ? `<label>${nhan}<img class="xem-anh${tam[k] ? '' : ' an'}" id="xem-${k}" src="${esc(tam[k] || '')}" alt=""><input type="file" accept="image/*" id="f-${k}" data-k="${k}"><span class="goi-y">Ảnh được thu nhỏ và lưu luôn trong file trang.</span>${tam[k] ? `<button type="button" class="nut-vien" data-bo="${k}">Bỏ ảnh</button>` : ''}</label>`
+      : kieu === 'area'
+      ? `<label>${nhan}<textarea id="f-${k}">${esc(tam[k])}</textarea>${goiY ? `<span class="goi-y">${goiY}</span>` : ''}</label>`
+      : `<label>${nhan}<input id="f-${k}" value="${esc(tam[k])}">${goiY ? `<span class="goi-y">${goiY}</span>` : ''}</label>`).join('')}
+    <div class="hang"><button type="button" class="nut-vien" id="f-huy">Huỷ</button><button class="nut">Lưu</button></div></form>`;
+  hop.classList.remove('an');
+  hop.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', async () => {
+    const f = inp.files[0]; if (!f) return;
+    try { tam[inp.dataset.k] = await nenAnh(f); const x = $('xem-' + inp.dataset.k); x.src = tam[inp.dataset.k]; x.classList.remove('an'); }
+    catch { inp.value = ''; inp.insertAdjacentHTML('afterend', '<span class="goi-y">Không đọc được ảnh này, thử ảnh JPG hoặc PNG.</span>'); }
+  }));
+  hop.querySelectorAll('[data-bo]').forEach(b => b.addEventListener('click', () => { tam[b.dataset.bo] = ''; $('xem-' + b.dataset.bo).classList.add('an'); b.remove(); }));
+  $('f-huy').addEventListener('click', dong);
+  $('f-sua').addEventListener('submit', e => {
+    e.preventDefault();
+    for (const [k, , kieu] of cf.truong) if (kieu !== 'anh') tam[k] = $('f-' + k).value.trim();
+    if (loai === 'trang') D.trang = { ...D.trang, ...tam };
+    else if (i == null) D[loai].push(tam);
+    else D[loai][i] = tam;
+    dong(); luuNhap();
+  });
+  hop.querySelector('input:not([type=file]),textarea')?.focus();
+}
+
+function moMau(){
+  const cs = getComputedStyle(document.documentElement);
+  const hex = v => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = v; return /^#/.test(c.fillStyle) ? c.fillStyle : '#888888'; };
+  const ht = k => D.mau?.[k] || hex(cs.getPropertyValue('--mau-' + k).trim());
+  hop.innerHTML = `<form id="f-mau"><h3>Màu sắc</h3>
+    <label>Màu chính (đầu trang, giá, nút)<input type="color" id="m-chinh" value="${ht('chinh')}"></label>
+    <label>Màu phụ (khung chú thích, Hỏi đáp)<input type="color" id="m-phu" value="${ht('phu')}"></label>
+    <label>Màu nhấn (nhãn yêu cầu, điểm nhấn)<input type="color" id="m-nhan" value="${ht('nhan')}"></label>
+    <span class="goi-y">Màu chọn ở đây đè lên màu trong CSS. Bấm "Về màu gốc" để quay lại màu trong CSS.</span>
+    <div class="hang"><button type="button" class="nut-vien" id="m-goc">Về màu gốc</button><button type="button" class="nut-vien" id="m-huy">Huỷ</button><button class="nut">Lưu</button></div></form>`;
+  hop.classList.remove('an');
+  for (const k of ['chinh','phu','nhan']) $('m-' + k).addEventListener('input', e => document.documentElement.style.setProperty('--mau-' + k, e.target.value));
+  $('m-huy').addEventListener('click', () => { dong(); veMau(); });
+  $('m-goc').addEventListener('click', () => { D.mau = {}; dong(); luuNhap(); });
+  $('f-mau').addEventListener('submit', e => { e.preventDefault(); D.mau = { chinh: $('m-chinh').value, phu: $('m-phu').value, nhan: $('m-nhan').value }; dong(); luuNhap(); });
+}
+
+/* ---------- Mã QR cho khách ---------- */
+function taiThuVienQR(){
+  return window.QRCode ? Promise.resolve() : new Promise((ok, loi) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    s.onload = ok; s.onerror = loi; document.head.appendChild(s);
+  });
+}
+function moQR(){
+  const macDinh = location.protocol.startsWith('http') ? location.origin + location.pathname : '';
+  hop.innerHTML = `<div><h3>Mã QR cho khách</h3>
+    <label>Link trang khách xem<input id="qr-link" value="${esc(macDinh)}" placeholder="https://ten-cua-ban.netlify.app"></label>
+    <span class="goi-y">Link không có #chu, nên khách quét vào chỉ xem được.</span>
+    <div id="qr-hinh">Đang tạo mã…</div>
+    <div class="hang"><button type="button" class="nut-vien" id="qr-dong">Đóng</button><button type="button" class="nut" id="qr-tai">Tải ảnh QR</button></div></div>`;
+  hop.classList.remove('an');
+  $('qr-dong').addEventListener('click', dong);
+  const tao = () => { const o = $('qr-hinh'); o.innerHTML = ''; const u = $('qr-link').value.trim();
+    if (!u) { o.textContent = 'Nhập link trang trước.'; return; }
+    new QRCode(o, { text: u, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M }); };
+  taiThuVienQR().then(() => { tao(); $('qr-link').addEventListener('input', tao); })
+    .catch(() => { $('qr-hinh').textContent = 'Không tải được bộ tạo QR. Kiểm tra mạng rồi thử lại.'; });
+  $('qr-tai').addEventListener('click', () => {
+    const c = hop.querySelector('#qr-hinh canvas'); if (!c) return;
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'ma-qr.png'; a.click();
+  });
+}
+
+/* ---------- Lưu file trang (ghi dữ liệu vào chính file HTML) ---------- */
+function taoFile(){
+  const json = JSON.stringify(D).replace(/</g, '\\u003c');
+  const mo = '<script id="du-lieu" type="application/json">';
+  const a = GOC.indexOf(mo) + mo.length, b = GOC.indexOf('</' + 'script>', a);
+  return GOC.slice(0, a) + json + GOC.slice(b);
+}
+function moLuu(){
+  const html = taoFile();
+  hop.innerHTML = `<div><h3>Lưu file trang</h3>
+    <p style="margin:0">Tải file <b>index.html</b> mới về máy, rồi tải lên host (Netlify, GitHub Pages…) thay file cũ. Sau đó khách quét QR sẽ thấy nội dung mới.</p>
+    <span class="goi-y" id="luu-tt">Dung lượng: ${(html.length / 1048576).toFixed(2)} MB</span>
+    <div class="hang"><button type="button" class="nut-vien" id="l-dong">Đóng</button><button type="button" class="nut-vien" id="l-chep">Sao chép mã</button><button type="button" class="nut" id="l-tai">Tải index.html</button></div></div>`;
+  hop.classList.remove('an');
+  $('l-dong').addEventListener('click', dong);
+  $('l-tai').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    $('luu-tt').textContent = 'Đã gửi lệnh tải. Nếu không thấy file, dùng "Sao chép mã" rồi dán vào file index.html.';
+  });
+  $('l-chep').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(html); $('luu-tt').textContent = 'Đã sao chép toàn bộ mã trang.'; }
+    catch { $('luu-tt').textContent = 'Trình duyệt chặn sao chép. Hãy dùng "Tải index.html".'; }
+  });
+}
+
+/* ---------- Gắn sự kiện ---------- */
+document.querySelectorAll('[data-den]').forEach(b => b.addEventListener('click', () => $(b.dataset.den).scrollIntoView()));
+const lane = $('lane');
+const truot = d => lane.scrollBy({ left: d * (lane.querySelector('.the')?.offsetWidth + 18 || 300), behavior: 'smooth' });
+$('truoc').addEventListener('click', () => truot(-1));
+$('sau').addEventListener('click', () => truot(1));
+lane.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); truot(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); truot(1); } });
+
+document.body.addEventListener('click', e => {
+  const b = e.target.closest('[data-hd]'); if (!b || !laChu) return;
+  e.preventDefault();
+  const { hd, loai } = b.dataset, i = +b.dataset.i, ds = D[loai];
+  if (hd === 'sua') moForm(loai, i);
+  if (hd === 'len' || hd === 'xuong') { const j = hd === 'len' ? i - 1 : i + 1; [ds[i], ds[j]] = [ds[j], ds[i]]; luuNhap(); }
+  if (hd === 'xoa') {
+    if (!b.classList.contains('chac')) { b.classList.add('chac'); b.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { b.classList.remove('chac'); b.textContent = 'Xoá'; }, 3000); return; }
+    ds.splice(i, 1); luuNhap();
+  }
+});
+$('b-trang').addEventListener('click', () => moForm('trang'));
+$('b-them-sp').addEventListener('click', () => moForm('sanPham'));
+$('b-them-vid').addEventListener('click', () => moForm('video'));
+$('b-them-qa').addEventListener('click', () => moForm('hoiDap'));
+$('b-mau').addEventListener('click', moMau);
+$('b-qr').addEventListener('click', moQR);
+$('b-luu').addEventListener('click', moLuu);
+$('b-thoat').addEventListener('click', () => batChu(false));
+
+/* Mở trang với đuôi #chu (ví dụ: https://ten-cua-ban.netlify.app/#chu) để vào chế độ chủ */
+const kiemTraChu = () => { if (location.hash === '#chu' && !laChu) batChu(true); };
+addEventListener('hashchange', kiemTraChu);
+ve(); kiemTraChu();
+}
+</script>
+</body>
+</html>
